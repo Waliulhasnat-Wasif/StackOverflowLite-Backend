@@ -1,0 +1,48 @@
+### Create a Question
+POST http://localhost:5118/api/Questions
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyZDhmNGYxOS03NmEyLTQwZGYtOTUxYy1jMWJiZDQzZmJhODAiLCJ1bmlxdWVfbmFtZSI6Indhc2lmIiwiZXhwIjoxNzgyMzg0ODc2LCJpc3MiOiJTdGFja092ZXJmbG93TGl0ZSIsImF1ZCI6IlN0YWNrT3ZlcmZsb3dMaXRlVXNlcnMifQ.RQselYRT47bLZGyk-RYpqdPXG6_JeDeExTg63NNoI08
+
+{
+  "title": "What is Clean Architecture?",
+  "description": "I am a beginner and want to know how it works in .NET 8."
+}
+
+### Get All Questions
+GET http://localhost:5118/api/Questions
+### Post an Answer
+
+POST http://localhost:5118/api/Answers
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyZDhmNGYxOS03NmEyLTQwZGYtOTUxYy1jMWJiZDQzZmJhODAiLCJ1bmlxdWVfbmFtZSI6Indhc2lmIiwiZXhwIjoxNzgyNDE3MzI3LCJpc3MiOiJTdGFja092ZXJmbG93TGl0ZSIsImF1ZCI6IlN0YWNrT3ZlcmZsb3dMaXRlVXNlcnMifQ.F1RwtsuAY14iCl2rWjFn49dW8wnG_3Qb6HC8T06o2Lc
+
+{
+  "questionId": "109b2df1-5d7a-4f81-b43c-8ca85f371a26",
+  "content": "Clean Architecture separates your code into layers (Domain, Application, Infrastructure, Presentation) so it is independent of frameworks and databases!"
+}
+
+### Get Answers for a specific Question
+GET http://localhost:5118/api/Answers/question/109b2df1-5d7a-4f81-b43c-8ca85f371a26
+
+### Accept an Answer
+PATCH http://localhost:5118/api/Answers/3cb5f870-6ac7-4b49-88ff-530da7cec7ea/accept
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyZDhmNGYxOS03NmEyLTQwZGYtOTUxYy1jMWJiZDQzZmJhODAiLCJ1bmlxdWVfbmFtZSI6Indhc2lmIiwiZXhwIjoxNzgyNDIyMTIyLCJpc3MiOiJTdGFja092ZXJmbG93TGl0ZSIsImF1ZCI6IlN0YWNrT3ZlcmZsb3dMaXRlVXNlcnMifQ.i7Ktzh6_yDSNHDF9Its9nuk_sRoiAQ0HjQZC3et5B6k
+
+### Upvote a Question
+PATCH http://localhost:5118/api/Questions/109b2df1-5d7a-4f81-b43c-8ca85f371a26/vote?isUpvote=true
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyZDhmNGYxOS03NmEyLTQwZGYtOTUxYy1jMWJiZDQzZmJhODAiLCJ1bmlxdWVfbmFtZSI6Indhc2lmIiwiZXhwIjoxNzgyNDIzOTc1LCJpc3MiOiJTdGFja092ZXJmbG93TGl0ZSIsImF1ZCI6IlN0YWNrT3ZlcmZsb3dMaXRlVXNlcnMifQ.ga2PE5hD1dq1iP30W44FLGiy5iAPRdjI8ewuJM5rIvQ
+
+### Upvote an Answer
+PATCH http://localhost:5118/api/Answers/3cb5f870-6ac7-4b49-88ff-530da7cec7ea/vote?isUpvote=true
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyZDhmNGYxOS03NmEyLTQwZGYtOTUxYy1jMWJiZDQzZmJhODAiLCJ1bmlxdWVfbmFtZSI6Indhc2lmIiwiZXhwIjoxNzgyNDI0NjE0LCJpc3MiOiJTdGFja092ZXJmbG93TGl0ZSIsImF1ZCI6IlN0YWNrT3ZlcmZsb3dMaXRlVXNlcnMifQ.3qHKtJLOaarSwV_egcIX_AHCfWxsshmNC4W441o3cok
+
+### Create a Question with Tags
+POST http://localhost:5118/api/Questions
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyZDhmNGYxOS03NmEyLTQwZGYtOTUxYy1jMWJiZDQzZmJhODAiLCJ1bmlxdWVfbmFtZSI6Indhc2lmIiwiZXhwIjoxNzgyNDI2NjE0LCJpc3MiOiJTdGFja092ZXJmbG93TGl0ZSIsImF1ZCI6IlN0YWNrT3ZlcmZsb3dMaXRlVXNlcnMifQ.QvMPRibEjv3gjZUgbhYPEUeUPmmiMPj3Fmzwc6SwYTk
+
+{
+  "title": "How does CQRS work?",
+  "description": "Can someone explain CQRS pattern?",
+  "tags": ["CQRS", ".NET 8", "Clean Architecture"]
+}

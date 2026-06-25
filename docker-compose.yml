@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:latest
+    container_name: stackoverflow_lite_db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=SuperSecretPassword123!
+      - POSTGRES_DB=StackOverflowLiteDb
+    ports:
+      - "5433:5432"  
+    restart: always
+
+  redis:
+    image: redis:latest
+    container_name: stackoverflow_lite_redis
+    ports:
+      - "6379:6379"
+    restart: always
